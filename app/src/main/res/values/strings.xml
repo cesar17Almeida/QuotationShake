@@ -20,6 +20,7 @@
     <string name="delete_all_quotations_message">Do you really want to delete all your quotations?</string>
     <string name="anonymous_author_information_unavailable">Author information is not available for anonymous quotations.</string>
     <string name="action_view_unavailable">No application can open this author information.</string>
+    <string name="error_no_internet">No Internet connection is available.</string>
     <string name="error_getting_quotation">A quotation could not be obtained.</string>
     <string name="error_unexpected">An unexpected error has occurred.</string>
 </resources>

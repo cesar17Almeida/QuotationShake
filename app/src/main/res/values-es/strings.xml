@@ -20,6 +20,7 @@
     <string name="delete_all_quotations_message">¿Realmente quieres eliminar todas tus citas?</string>
     <string name="anonymous_author_information_unavailable">La información del autor no está disponible para citas anónimas.</string>
     <string name="action_view_unavailable">Ninguna aplicación puede abrir esta información del autor.</string>
+    <string name="error_no_internet">No hay conexión a Internet disponible.</string>
     <string name="error_getting_quotation">No se ha podido obtener una cita.</string>
     <string name="error_unexpected">Se ha producido un error inesperado.</string>
 </resources>

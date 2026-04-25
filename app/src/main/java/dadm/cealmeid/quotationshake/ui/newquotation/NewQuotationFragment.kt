@@ -15,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.FragmentNewQuotationBinding
 import com.google.android.material.snackbar.Snackbar
+import dadm.cealmeid.quotationshake.utils.NoInternetException
 import java.io.IOException
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -87,6 +88,7 @@ class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation), MenuProv
 
     private fun getErrorMessage(throwable: Throwable): Int {
         return when (throwable) {
+            is NoInternetException -> R.string.error_no_internet
             is IOException -> R.string.error_getting_quotation
             else -> R.string.error_unexpected
         }
