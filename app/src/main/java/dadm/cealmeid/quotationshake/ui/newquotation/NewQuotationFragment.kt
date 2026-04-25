@@ -1,7 +1,11 @@
 package dadm.cealmeid.quotationshake.ui.newquotation
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
+import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -12,7 +16,7 @@ import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.FragmentNewQuotationBinding
 import kotlinx.coroutines.launch
 
-class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation) {
+class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation), MenuProvider {
 
     private var _binding: FragmentNewQuotationBinding? = null
     private val binding get() = _binding!!
@@ -22,6 +26,8 @@ class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentNewQuotationBinding.bind(view)
+
+        requireActivity().addMenuProvider(this, viewLifecycleOwner, Lifecycle.State.RESUMED)
 
         binding.swipeToRefresh.setOnRefreshListener {
             viewModel.getNewQuotation()
@@ -51,6 +57,19 @@ class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation) {
                     }
                 }
             }
+        }
+    }
+
+    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+        menuInflater.inflate(R.menu.menu_new_quotation, menu)
+    }
+
+    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+        return if (menuItem.itemId == R.id.action_refresh) {
+            viewModel.getNewQuotation()
+            true
+        } else {
+            false
         }
     }
 
