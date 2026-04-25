@@ -4,6 +4,8 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dadm.cealmeid.quotationshake.data.newquotation.NewQuotationDataSource
+import dadm.cealmeid.quotationshake.data.newquotation.NewQuotationDataSourceImpl
 import dadm.cealmeid.quotationshake.data.newquotation.NewQuotationRepository
 import dadm.cealmeid.quotationshake.data.newquotation.NewQuotationRepositoryImpl
 
@@ -15,4 +17,9 @@ abstract class NewQuotationBinderModule {
     abstract fun bindNewQuotationRepository(
         newQuotationRepositoryImpl: NewQuotationRepositoryImpl
     ): NewQuotationRepository
+
+    @Binds
+    abstract fun bindNewQuotationDataSource(
+        newQuotationDataSourceImpl: NewQuotationDataSourceImpl
+    ): NewQuotationDataSource
 }
