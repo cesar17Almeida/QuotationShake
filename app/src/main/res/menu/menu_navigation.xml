@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/newQuotationFragment"
+        android:icon="@drawable/ic_quotation"
+        android:title="@string/nav_new_quotation" />
+
+    <item
+        android:id="@+id/favouritesFragment"
+        android:icon="@drawable/ic_favourites"
+        android:title="@string/nav_favourites" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/nav_settings" />
+
+</menu>
