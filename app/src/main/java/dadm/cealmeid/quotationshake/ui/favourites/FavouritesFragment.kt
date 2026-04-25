@@ -12,6 +12,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
 import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.FragmentFavouritesBinding
 import kotlinx.coroutines.launch
@@ -25,6 +27,24 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider 
 
     private var isDeleteAllVisible = true
 
+    private val touchHelper = ItemTouchHelper(
+        object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.END) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean = false
+
+            override fun isLongPressDragEnabled(): Boolean = false
+
+            override fun isItemViewSwipeEnabled(): Boolean = true
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                viewModel.deleteQuotationAtPosition(viewHolder.adapterPosition)
+            }
+        }
+    )
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentFavouritesBinding.bind(view)
@@ -33,6 +53,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider 
 
         val adapter = QuotationListAdapter { }
         binding.recyclerView.adapter = adapter
+        touchHelper.attachToRecyclerView(binding.recyclerView)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

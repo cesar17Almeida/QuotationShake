@@ -43,4 +43,11 @@ class FavouritesViewModel : ViewModel() {
     fun deleteAllQuotations() {
         _favouriteQuotations.value = emptyList()
     }
+
+    fun deleteQuotationAtPosition(position: Int) {
+        val currentList = _favouriteQuotations.value
+        if (position in currentList.indices) {
+            _favouriteQuotations.value = currentList.minus(currentList[position])
+        }
+    }
 }
