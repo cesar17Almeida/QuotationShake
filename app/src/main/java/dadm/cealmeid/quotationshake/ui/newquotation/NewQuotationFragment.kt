@@ -33,6 +33,10 @@ class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation), MenuProv
             viewModel.getNewQuotation()
         }
 
+        binding.fabAddFavourite.setOnClickListener {
+            viewModel.addToFavourites()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -54,6 +58,11 @@ class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation), MenuProv
                 launch {
                     viewModel.isLoading.collect { isLoading ->
                         binding.swipeToRefresh.isRefreshing = isLoading
+                    }
+                }
+                launch {
+                    viewModel.isFabVisible.collect { isVisible ->
+                        binding.fabAddFavourite.isVisible = isVisible
                     }
                 }
             }

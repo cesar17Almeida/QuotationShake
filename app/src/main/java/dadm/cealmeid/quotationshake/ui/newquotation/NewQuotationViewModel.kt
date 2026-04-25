@@ -17,6 +17,9 @@ class NewQuotationViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    private val _isFabVisible = MutableStateFlow(false)
+    val isFabVisible: StateFlow<Boolean> = _isFabVisible.asStateFlow()
+
     private fun getUserName(): String {
         return setOf("Alice", "Bob", "Charlie", "David", "Emma", "").random()
     }
@@ -30,5 +33,10 @@ class NewQuotationViewModel : ViewModel() {
             author = "Author #$num"
         )
         _isLoading.value = false
+        _isFabVisible.value = true
+    }
+
+    fun addToFavourites() {
+        _isFabVisible.value = false
     }
 }
