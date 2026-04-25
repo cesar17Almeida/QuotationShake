@@ -2,6 +2,7 @@ package dadm.cealmeid.quotationshake.ui.newquotation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dadm.cealmeid.quotationshake.data.favourites.FavouritesRepository
 import dadm.cealmeid.quotationshake.data.newquotation.NewQuotationRepository
 import dadm.cealmeid.quotationshake.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +18,7 @@ import javax.inject.Inject
 @HiltViewModel
 class NewQuotationViewModel @Inject constructor(
     private val newQuotationRepository: NewQuotationRepository,
+    private val favouritesRepository: FavouritesRepository,
     settingsRepository: SettingsRepository
 ) : ViewModel() {
 
@@ -59,6 +61,11 @@ class NewQuotationViewModel @Inject constructor(
     }
 
     fun addToFavourites() {
-        _isFabVisible.value = false
+        viewModelScope.launch {
+            _quotation.value?.let { quotation ->
+                favouritesRepository.addFavouriteQuotation(quotation)
+            }
+            _isFabVisible.value = false
+        }
     }
 }
