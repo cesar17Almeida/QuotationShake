@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="get_a_new_quotation">Obtener una nueva cita</string>
+    <string name="favourite_quotations">Citas favoritas</string>
+    <string name="settings">Configuración</string>
+    <string name="about">Acerca de</string>
+    <string name="quotations">Citas</string>
+    <string name="favourites">Favoritas</string>
+    <string name="nav_new_quotation">Citas</string>
+    <string name="nav_favourites">Favoritas</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="about_info">QuotationShake\npor\nCesar Almeida\ncealmeid@upv.es\n\nDesarrollada para DADM 2024</string>
+    <string name="developer_image">Imagen del desarrollador</string>
+    <string name="greetings">Hola %1$s!\n\nActualiza para obtener una nueva cita\n\n(desliza hacia abajo o usa el menú de opciones)</string>
+    <string name="anonymous">Anónimo</string>
+    <string name="refresh">Actualizar</string>
+    <string name="add_to_favourites">Añadir a favoritas</string>
+    <string name="delete_all_favourite_quotations">Eliminar todas las citas favoritas</string>
+    <string name="delete_all_quotations_title">Eliminar todas las citas favoritas</string>
+    <string name="delete_all_quotations_message">¿Realmente quieres eliminar todas tus citas?</string>
+    <string name="anonymous_author_information_unavailable">La información del autor no está disponible para citas anónimas.</string>
+    <string name="action_view_unavailable">Ninguna aplicación puede abrir esta información del autor.</string>
+</resources>

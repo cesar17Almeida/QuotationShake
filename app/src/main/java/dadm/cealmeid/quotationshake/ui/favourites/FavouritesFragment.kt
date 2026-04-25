@@ -79,7 +79,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider 
     }
 
     private fun openAuthorInformation(author: String) {
-        if (author == getString(R.string.anonymous)) {
+        if (author == ANONYMOUS_AUTHOR || author == getString(R.string.anonymous)) {
             Snackbar.make(binding.root, R.string.anonymous_author_information_unavailable, Snackbar.LENGTH_SHORT).show()
             return
         }
@@ -115,5 +115,9 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private const val ANONYMOUS_AUTHOR = "Anonymous"
     }
 }
