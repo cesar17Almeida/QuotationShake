@@ -9,8 +9,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class FavouritesViewModel : ViewModel() {
+@HiltViewModel
+class FavouritesViewModel @Inject constructor() : ViewModel() {
 
     private val _favouriteQuotations = MutableStateFlow(getFavoriteQuotations())
     val favouriteQuotations: StateFlow<List<Quotation>> = _favouriteQuotations.asStateFlow()

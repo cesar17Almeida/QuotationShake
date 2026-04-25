@@ -5,8 +5,11 @@ import dadm.cealmeid.quotationshake.domain.model.Quotation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class NewQuotationViewModel : ViewModel() {
+@HiltViewModel
+class NewQuotationViewModel @Inject constructor() : ViewModel() {
 
     private val _userName = MutableStateFlow(getUserName())
     val userName: StateFlow<String> = _userName.asStateFlow()

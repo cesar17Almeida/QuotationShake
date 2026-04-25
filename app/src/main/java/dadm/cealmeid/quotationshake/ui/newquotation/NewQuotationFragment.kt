@@ -14,8 +14,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.FragmentNewQuotationBinding
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class NewQuotationFragment : Fragment(R.layout.fragment_new_quotation), MenuProvider {
 
     private var _binding: FragmentNewQuotationBinding? = null

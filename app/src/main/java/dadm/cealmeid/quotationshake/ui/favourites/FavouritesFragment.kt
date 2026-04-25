@@ -20,8 +20,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.FragmentFavouritesBinding
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider {
 
     private var _binding: FragmentFavouritesBinding? = null
