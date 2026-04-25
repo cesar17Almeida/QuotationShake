@@ -2,8 +2,12 @@ package dadm.cealmeid.quotationshake.ui
 
 import android.content.res.Configuration
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.MenuProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -15,7 +19,7 @@ import com.google.android.material.navigation.NavigationBarView
 import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.ActivityMainBinding
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), MenuProvider {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +44,8 @@ class MainActivity : AppCompatActivity() {
 
         val navigationBarView = binding.navigationComponent as NavigationBarView
         navigationBarView.setupWithNavController(navController)
+
+        addMenuProvider(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.navigationComponent) { view, insets ->
             val bars = insets.getInsets(
@@ -81,6 +87,21 @@ class MainActivity : AppCompatActivity() {
                 bottom = 0
             )
             WindowInsetsCompat.CONSUMED
+        }
+    }
+
+    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+        menuInflater.inflate(R.menu.menu_about, menu)
+    }
+
+    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+        return if (menuItem.itemId == R.id.aboutDialogFragment) {
+            val navController =
+                binding.navHostFragment.getFragment<NavHostFragment>().navController
+            navController.navigate(R.id.aboutDialogFragment)
+            true
+        } else {
+            false
         }
     }
 }
