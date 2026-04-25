@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <EditTextPreference
+        android:key="user_name"
+        android:hint="@string/user_name_hint"
+        android:title="@string/user_name"
+        app:useSimpleSummaryProvider="true" />
+
+    <ListPreference
+        android:key="quotation_language"
+        android:defaultValue="en"
+        android:entries="@array/quotation_language_entries"
+        android:entryValues="@array/quotation_language_values"
+        android:title="@string/quotation_language"
+        app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

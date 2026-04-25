@@ -23,4 +23,9 @@
     <string name="error_no_internet">No hay conexión a Internet disponible.</string>
     <string name="error_getting_quotation">No se ha podido obtener una cita.</string>
     <string name="error_unexpected">Se ha producido un error inesperado.</string>
+    <string name="user_name">Nombre de usuario</string>
+    <string name="user_name_hint">Introduce tu nombre</string>
+    <string name="quotation_language">Idioma de las citas</string>
+    <string name="language_english">Inglés</string>
+    <string name="language_russian">Ruso</string>
 </resources>
