@@ -9,7 +9,7 @@
     <string name="nav_new_quotation">Quotations</string>
     <string name="nav_favourites">Favourites</string>
     <string name="nav_settings">Settings</string>
-    <string name="about_info">QuotationShake\nby\nCarlos Almeida\ncealmeid@upv.es\n\nDeveloped for DADM 2024</string>
+    <string name="about_info">QuotationShake\nby\nCesar Almeida\ncealmeid@upv.es\n\nDeveloped for DADM 2024</string>
     <string name="developer_image">Developer image</string>
     <string name="greetings">Hello %1s!\n\nRefresh to get a new quotation\n\n(swipe down or options menu)</string>
     <string name="anonymous">Anonymous</string>
@@ -18,4 +18,6 @@
     <string name="delete_all_favourite_quotations">Delete all favourite quotations</string>
     <string name="delete_all_quotations_title">Delete all favourite quotations</string>
     <string name="delete_all_quotations_message">Do you really want to delete all your quotations?</string>
+    <string name="anonymous_author_information_unavailable">Author information is not available for anonymous quotations.</string>
+    <string name="action_view_unavailable">No application can open this author information.</string>
 </resources>

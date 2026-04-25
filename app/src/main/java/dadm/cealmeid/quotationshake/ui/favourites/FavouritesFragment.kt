@@ -1,5 +1,8 @@
 package dadm.cealmeid.quotationshake.ui.favourites
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -14,6 +17,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import dadm.cealmeid.quotationshake.R
 import dadm.cealmeid.quotationshake.databinding.FragmentFavouritesBinding
 import kotlinx.coroutines.launch
@@ -51,7 +55,9 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider 
 
         requireActivity().addMenuProvider(this, viewLifecycleOwner, Lifecycle.State.RESUMED)
 
-        val adapter = QuotationListAdapter { }
+        val adapter = QuotationListAdapter { author ->
+            openAuthorInformation(author)
+        }
         binding.recyclerView.adapter = adapter
         touchHelper.attachToRecyclerView(binding.recyclerView)
 
@@ -69,6 +75,23 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites), MenuProvider 
                     }
                 }
             }
+        }
+    }
+
+    private fun openAuthorInformation(author: String) {
+        if (author == getString(R.string.anonymous)) {
+            Snackbar.make(binding.root, R.string.anonymous_author_information_unavailable, Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        val uri = Uri.parse("https://en.wikipedia.org/wiki/Special:Search")
+            .buildUpon()
+            .appendQueryParameter("search", author)
+            .build()
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: ActivityNotFoundException) {
+            Snackbar.make(binding.root, R.string.action_view_unavailable, Snackbar.LENGTH_SHORT).show()
         }
     }
 
