@@ -7,6 +7,6 @@ interface FavouritesDataSource {
     suspend fun addFavouriteQuotation(quotation: DatabaseQuotationDto)
     suspend fun deleteFavouriteQuotation(quotation: DatabaseQuotationDto)
     fun getAllFavouriteQuotations(): Flow<List<DatabaseQuotationDto>>
-    fun getFavouriteQuotationById(id: String): Flow<DatabaseQuotationDto>
+    fun getFavouriteQuotationById(id: String): Flow<DatabaseQuotationDto?>
     suspend fun deleteAllFavouriteQuotations()
 }

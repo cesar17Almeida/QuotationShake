@@ -9,9 +9,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dadm.cealmeid.quotationshake.domain.model.Quotation
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -34,8 +38,21 @@ class NewQuotationViewModel @Inject constructor(
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    private val _isFabVisible = MutableStateFlow(false)
-    val isFabVisible: StateFlow<Boolean> = _isFabVisible.asStateFlow()
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val isFabVisible: StateFlow<Boolean> = quotation.flatMapLatest { currentQuotation ->
+        if (currentQuotation == null) {
+            flowOf(false)
+        } else {
+            favouritesRepository.getFavouriteQuotationById(currentQuotation.id)
+                .map { quotationInDatabase ->
+                    quotationInDatabase == null
+                }
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        initialValue = false,
+        started = SharingStarted.WhileSubscribed()
+    )
 
     private val _error = MutableStateFlow<Throwable?>(null)
     val error: StateFlow<Throwable?> = _error.asStateFlow()
@@ -46,7 +63,6 @@ class NewQuotationViewModel @Inject constructor(
             newQuotationRepository.getNewQuotation().fold(
                 onSuccess = { quotation ->
                     _quotation.value = quotation
-                    _isFabVisible.value = true
                 },
                 onFailure = { throwable ->
                     _error.value = throwable
@@ -65,7 +81,6 @@ class NewQuotationViewModel @Inject constructor(
             _quotation.value?.let { quotation ->
                 favouritesRepository.addFavouriteQuotation(quotation)
             }
-            _isFabVisible.value = false
         }
     }
 }

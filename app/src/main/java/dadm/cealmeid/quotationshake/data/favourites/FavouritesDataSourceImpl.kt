@@ -20,7 +20,7 @@ class FavouritesDataSourceImpl @Inject constructor(
         return favouritesDao.getAllQuotations()
     }
 
-    override fun getFavouriteQuotationById(id: String): Flow<DatabaseQuotationDto> {
+    override fun getFavouriteQuotationById(id: String): Flow<DatabaseQuotationDto?> {
         return favouritesDao.getQuotationById(id)
     }
 

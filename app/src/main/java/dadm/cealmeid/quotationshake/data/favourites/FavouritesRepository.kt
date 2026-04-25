@@ -7,6 +7,6 @@ interface FavouritesRepository {
     suspend fun addFavouriteQuotation(quotation: Quotation)
     suspend fun deleteFavouriteQuotation(quotation: Quotation)
     fun getAllFavouriteQuotations(): Flow<List<Quotation>>
-    fun getFavouriteQuotationById(id: String): Flow<Quotation>
+    fun getFavouriteQuotationById(id: String): Flow<Quotation?>
     suspend fun deleteAllFavouriteQuotations()
 }

@@ -25,9 +25,9 @@ class FavouritesRepositoryImpl @Inject constructor(
         }
     }
 
-    override fun getFavouriteQuotationById(id: String): Flow<Quotation> {
+    override fun getFavouriteQuotationById(id: String): Flow<Quotation?> {
         return favouritesDataSource.getFavouriteQuotationById(id).map { quotation ->
-            quotation.toDomain()
+            quotation?.toDomain()
         }
     }
 

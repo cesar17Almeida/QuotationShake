@@ -23,7 +23,7 @@ interface FavouritesDao {
     fun getAllQuotations(): Flow<List<DatabaseQuotationDto>>
 
     @Query("SELECT * FROM $TABLE_NAME WHERE $COLUMN_ID = :id")
-    fun getQuotationById(id: String): Flow<DatabaseQuotationDto>
+    fun getQuotationById(id: String): Flow<DatabaseQuotationDto?>
 
     @Query("DELETE FROM $TABLE_NAME")
     suspend fun deleteAllQuotations()
