@@ -1,5 +1,6 @@
 package dadm.cealmeid.quotationshake.data.newquotation
 
+import dadm.cealmeid.quotationshake.data.newquotation.model.toDomain
 import dadm.cealmeid.quotationshake.domain.model.Quotation
 import dadm.cealmeid.quotationshake.utils.NoInternetException
 import javax.inject.Inject
@@ -13,6 +14,6 @@ class NewQuotationRepositoryImpl @Inject constructor(
         if (!connectivityChecker.isConnectionAvailable()) {
             return Result.failure(NoInternetException())
         }
-        return newQuotationDataSource.getQuotation()
+        return newQuotationDataSource.getQuotation().toDomain()
     }
 }
