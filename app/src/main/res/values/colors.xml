@@ -2,4 +2,25 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="md_theme_primary">#4B5E2A</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#D1E7A3</color>
+    <color name="md_theme_onPrimaryContainer">#102000</color>
+    <color name="md_theme_secondary">#6D5E3C</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#F7E2B5</color>
+    <color name="md_theme_onSecondaryContainer">#251A00</color>
+    <color name="md_theme_tertiary">#9B4F3F</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#FFDAD1</color>
+    <color name="md_theme_onTertiaryContainer">#3D0700</color>
+    <color name="md_theme_background">#FFF8EC</color>
+    <color name="md_theme_onBackground">#211B13</color>
+    <color name="md_theme_surface">#FFF8EC</color>
+    <color name="md_theme_onSurface">#211B13</color>
+    <color name="md_theme_surfaceVariant">#E8DDC7</color>
+    <color name="md_theme_onSurfaceVariant">#4C4638</color>
+    <color name="md_theme_outline">#7E7666</color>
+    <color name="md_theme_error">#BA1A1A</color>
+    <color name="md_theme_onError">#FFFFFF</color>
 </resources>
