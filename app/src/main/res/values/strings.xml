@@ -15,4 +15,7 @@
     <string name="anonymous">Anonymous</string>
     <string name="refresh">Refresh</string>
     <string name="add_to_favourites">Add to favourites</string>
+    <string name="delete_all_favourite_quotations">Delete all favourite quotations</string>
+    <string name="delete_all_quotations_title">Delete all favourite quotations</string>
+    <string name="delete_all_quotations_message">Do you really want to delete all your quotations?</string>
 </resources>

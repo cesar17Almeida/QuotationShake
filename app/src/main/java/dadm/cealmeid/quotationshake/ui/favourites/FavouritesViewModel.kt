@@ -2,14 +2,26 @@ package dadm.cealmeid.quotationshake.ui.favourites
 
 import androidx.lifecycle.ViewModel
 import dadm.cealmeid.quotationshake.domain.model.Quotation
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 class FavouritesViewModel : ViewModel() {
 
     private val _favouriteQuotations = MutableStateFlow(getFavoriteQuotations())
     val favouriteQuotations: StateFlow<List<Quotation>> = _favouriteQuotations.asStateFlow()
+
+    val isDeleteAllMenuVisible: StateFlow<Boolean> = favouriteQuotations.map { list ->
+        list.isNotEmpty()
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(),
+        initialValue = true
+    )
 
     private fun getFavoriteQuotations(): List<Quotation> {
         val list = mutableListOf<Quotation>()
@@ -26,5 +38,9 @@ class FavouritesViewModel : ViewModel() {
             )
         }
         return list
+    }
+
+    fun deleteAllQuotations() {
+        _favouriteQuotations.value = emptyList()
     }
 }

@@ -15,7 +15,11 @@
         android:id="@+id/favouritesFragment"
         android:name="dadm.cealmeid.quotationshake.ui.favourites.FavouritesFragment"
         android:label="@string/favourite_quotations"
-        tools:layout="@layout/fragment_favourites" />
+        tools:layout="@layout/fragment_favourites">
+        <action
+            android:id="@+id/action_favourites_to_deleteAll"
+            app:destination="@id/deleteAllDialogFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"
@@ -28,5 +32,10 @@
         android:name="dadm.cealmeid.quotationshake.ui.about.AboutDialogFragment"
         android:label="@string/about"
         tools:layout="@layout/fragment_about" />
+
+    <dialog
+        android:id="@+id/deleteAllDialogFragment"
+        android:name="dadm.cealmeid.quotationshake.ui.favourites.DeleteAllDialogFragment"
+        android:label="@string/delete_all_favourite_quotations" />
 
 </navigation>
