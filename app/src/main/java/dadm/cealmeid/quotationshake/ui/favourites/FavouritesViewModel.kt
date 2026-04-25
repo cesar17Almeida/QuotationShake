@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 @HiltViewModel
 class FavouritesViewModel @Inject constructor(
@@ -32,10 +33,17 @@ class FavouritesViewModel @Inject constructor(
     )
 
     fun deleteAllQuotations() {
-        // Implemented in exercise 07.
+        viewModelScope.launch {
+            favouritesRepository.deleteAllFavouriteQuotations()
+        }
     }
 
     fun deleteQuotationAtPosition(position: Int) {
-        // Implemented in exercise 07.
+        val currentList = favouriteQuotations.value
+        if (position in currentList.indices) {
+            viewModelScope.launch {
+                favouritesRepository.deleteFavouriteQuotation(currentList[position])
+            }
+        }
     }
 }
