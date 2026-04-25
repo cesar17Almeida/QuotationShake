@@ -3,9 +3,12 @@ package dadm.cealmeid.quotationshake.ui.newquotation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dadm.cealmeid.quotationshake.data.newquotation.NewQuotationRepository
+import dadm.cealmeid.quotationshake.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dadm.cealmeid.quotationshake.domain.model.Quotation
 import kotlinx.coroutines.launch
@@ -13,11 +16,15 @@ import javax.inject.Inject
 
 @HiltViewModel
 class NewQuotationViewModel @Inject constructor(
-    private val newQuotationRepository: NewQuotationRepository
+    private val newQuotationRepository: NewQuotationRepository,
+    settingsRepository: SettingsRepository
 ) : ViewModel() {
 
-    private val _userName = MutableStateFlow(getUserName())
-    val userName: StateFlow<String> = _userName.asStateFlow()
+    val userName: StateFlow<String> = settingsRepository.getUserName().stateIn(
+        scope = viewModelScope,
+        initialValue = "",
+        started = SharingStarted.WhileSubscribed()
+    )
 
     private val _quotation = MutableStateFlow<Quotation?>(null)
     val quotation: StateFlow<Quotation?> = _quotation.asStateFlow()
@@ -30,10 +37,6 @@ class NewQuotationViewModel @Inject constructor(
 
     private val _error = MutableStateFlow<Throwable?>(null)
     val error: StateFlow<Throwable?> = _error.asStateFlow()
-
-    private fun getUserName(): String {
-        return setOf("Alice", "Bob", "Charlie", "David", "Emma", "").random()
-    }
 
     fun getNewQuotation() {
         _isLoading.value = true
