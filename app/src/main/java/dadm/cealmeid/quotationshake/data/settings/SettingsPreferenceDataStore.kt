@@ -13,23 +13,25 @@ class SettingsPreferenceDataStore @Inject constructor(
 
     override fun putString(key: String, value: String?) {
         CoroutineScope(Dispatchers.IO).launch {
-            if (key == KEY_USER_NAME) {
-                settingsRepository.setUserName(value.orEmpty())
+            when (key) {
+                KEY_USER_NAME -> settingsRepository.setUserName(value.orEmpty())
+                KEY_LANGUAGE -> settingsRepository.setLanguage(value.orEmpty())
             }
         }
     }
 
     override fun getString(key: String, defValue: String?): String {
         return runBlocking(Dispatchers.IO) {
-            if (key == KEY_USER_NAME) {
-                settingsRepository.getUserNameSnapshot()
-            } else {
-                defValue.orEmpty()
+            when (key) {
+                KEY_USER_NAME -> settingsRepository.getUserNameSnapshot()
+                KEY_LANGUAGE -> settingsRepository.getLanguageSnapshot()
+                else -> defValue.orEmpty()
             }
         }
     }
 
     companion object {
         const val KEY_USER_NAME = "user_name"
+        const val KEY_LANGUAGE = "quotation_language"
     }
 }

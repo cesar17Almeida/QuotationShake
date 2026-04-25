@@ -17,6 +17,33 @@ class SettingsDataSourceImpl @Inject constructor(
 ) : SettingsDataSource {
 
     override fun getUserName(): Flow<String> {
+        return getStringPreference(USER_NAME, "")
+    }
+
+    override suspend fun getUserNameSnapshot(): String {
+        return getStringPreferenceSnapshot(USER_NAME, "")
+    }
+
+    override suspend fun setUserName(userName: String) {
+        setStringPreference(USER_NAME, userName)
+    }
+
+    override fun getLanguage(): Flow<String> {
+        return getStringPreference(LANGUAGE, DEFAULT_LANGUAGE)
+    }
+
+    override suspend fun getLanguageSnapshot(): String {
+        return getStringPreferenceSnapshot(LANGUAGE, DEFAULT_LANGUAGE)
+    }
+
+    override suspend fun setLanguage(language: String) {
+        setStringPreference(LANGUAGE, language.ifEmpty { DEFAULT_LANGUAGE })
+    }
+
+    private fun getStringPreference(
+        key: Preferences.Key<String>,
+        defaultValue: String
+    ): Flow<String> {
         return dataStore.data.catch { exception ->
             if (exception is IOException) {
                 emit(emptyPreferences())
@@ -24,21 +51,26 @@ class SettingsDataSourceImpl @Inject constructor(
                 throw exception
             }
         }.map { preferences ->
-            preferences[USER_NAME].orEmpty()
+            preferences[key] ?: defaultValue
         }
     }
 
-    override suspend fun getUserNameSnapshot(): String {
-        return dataStore.data.first()[USER_NAME].orEmpty()
+    private suspend fun getStringPreferenceSnapshot(
+        key: Preferences.Key<String>,
+        defaultValue: String
+    ): String {
+        return dataStore.data.first()[key] ?: defaultValue
     }
 
-    override suspend fun setUserName(userName: String) {
+    private suspend fun setStringPreference(key: Preferences.Key<String>, value: String) {
         dataStore.edit { preferences ->
-            preferences[USER_NAME] = userName
+            preferences[key] = value
         }
     }
 
     companion object {
         val USER_NAME = stringPreferencesKey("user_name")
+        val LANGUAGE = stringPreferencesKey("quotation_language")
+        const val DEFAULT_LANGUAGE = "en"
     }
 }
