@@ -9,4 +9,6 @@
     <string name="nav_new_quotation">Quotations</string>
     <string name="nav_favourites">Favourites</string>
     <string name="nav_settings">Settings</string>
+    <string name="about_info">QuotationShake\nby\nCarlos Almeida\ncealmeid@upv.es\n\nDeveloped for DADM 2024</string>
+    <string name="developer_image">Developer image</string>
 </resources>
